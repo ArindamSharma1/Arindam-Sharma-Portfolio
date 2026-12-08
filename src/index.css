@@ -83,10 +83,13 @@
 .redact::after {
   content: '';
   position: absolute;
-  inset: 0.08em 0 0.04em;
+  inset: 0.02em -0.03em -0.02em;
   background: rgb(var(--ink));
   transform-origin: right center;
-  animation: unredact 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.9s forwards;
+}
+
+.redact[data-reveal='true']::after {
+  animation: unredact 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes unredact {
@@ -112,7 +115,8 @@
     scroll-behavior: auto;
   }
 
-  .redact::after {
+  .redact::after,
+  .redact[data-reveal='true']::after {
     animation: none;
     transform: scaleX(0);
   }
